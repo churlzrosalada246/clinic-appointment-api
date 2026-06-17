@@ -23,3 +23,45 @@ Git
 docker compose up --build
 a
 Open http://localhost:8000/docs.
+## Authentication
+
+This API uses bearer token authentication to protect appointment-related endpoints.
+
+### Test Account
+
+* Username: admin
+* Password: clinic123
+
+### Login Endpoint
+
+Use the following endpoint to get an access token:
+
+```http
+POST /login
+```
+
+Example Response:
+
+```json
+{
+  "access_token": "clinic-secret-token",
+  "token_type": "bearer"
+}
+```
+
+### Protected Endpoints
+
+The following endpoints require authentication:
+
+* GET /me
+* GET /appointments
+* GET /appointments/{appointment_id}
+* POST /appointments
+* PUT /appointments/{appointment_id}
+* DELETE /appointments/{appointment_id}
+
+To access these endpoints, click the **Authorize** button in Swagger UI and enter the token returned by the login endpoint.
+
+### Educational Limitation
+
+This authentication method is intended for educational purposes only. It uses a fixed username, password, and token. In a real-world application, secure password hashing, database-backed users, token expiration, HTTPS, and proper access control should be implemented.
